@@ -1,12 +1,11 @@
-package com.brendo.agendapro.application.cliente.vo;
+package com.brendo.agendapro.domain.cliente.vo;
 
 import java.util.Objects;
 
-public class TelefoneVO {
-
+public class CpfVO {
     private final String value;
 
-    public TelefoneVO(String value) {
+    public CpfVO(String value) {
         if (value == null) {
             throw new IllegalArgumentException("Nome não pode ser nulo");
         }
@@ -21,6 +20,10 @@ public class TelefoneVO {
             throw new IllegalArgumentException("Telefone invalido");
         }
 
+        if (value.chars().distinct().count() == 1) {
+            throw new IllegalArgumentException("CPF invalido");
+        }
+
         this.value = value;
     }
 
@@ -30,8 +33,8 @@ public class TelefoneVO {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof TelefoneVO that)) return false;
-        return Objects.equals(value, that.value);
+        if (!(o instanceof CpfVO cpfVO)) return false;
+        return Objects.equals(value, cpfVO.value);
     }
 
     @Override
@@ -41,8 +44,8 @@ public class TelefoneVO {
 
     @Override
     public String toString() {
-        return "TelefoneVO{" +
-                "value='" + value + '\'' +
+        return "CpfVO{" +
+                "cpf='" + value + '\'' +
                 '}';
     }
 }

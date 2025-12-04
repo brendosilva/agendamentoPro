@@ -1,4 +1,4 @@
-package com.brendo.agendapro.application.cliente.vo;
+package com.brendo.agendapro.domain.cliente.vo;
 
 import java.util.Objects;
 
