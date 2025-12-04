@@ -1,15 +1,14 @@
-package com.brendo.agendapro.domain.cliente.vo;
+package com.brendo.agendapro.domain.shared.vo;
 
 import java.util.Objects;
 
-public class NomeVO {
+public class EmailVO {
 
     private final String value;
 
-    public NomeVO(String value) {
-
+    public EmailVO(String value) {
         if (value == null) {
-           throw new IllegalArgumentException("Nome não pode ser nulo");
+            throw new IllegalArgumentException("Email não pode ser nulo");
         }
 
         value = value.trim();
@@ -18,11 +17,8 @@ public class NomeVO {
             throw new IllegalArgumentException("Nome não pode ser vazio");
         }
 
-        if (value.length() <= 2) {
-            throw new IllegalArgumentException("Nome muito curto");
-        }
-        if (value.length() > 50 ){
-            throw new IllegalArgumentException("Nome muito longo");
+        if (!value.contains("@")){
+            throw new IllegalArgumentException("Email invalido falta '@' ");
         }
 
         this.value = value;
@@ -34,8 +30,8 @@ public class NomeVO {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof NomeVO nomeVO)) return false;
-        return Objects.equals(value, nomeVO.value);
+        if (!(o instanceof EmailVO emailVO)) return false;
+        return Objects.equals(value, emailVO.value);
     }
 
     @Override
@@ -45,8 +41,8 @@ public class NomeVO {
 
     @Override
     public String toString() {
-        return "NomeVO{" +
-                "value='" + value + '\'' +
+        return "EmailVO{" +
+                "email='" + value + '\'' +
                 '}';
     }
 }
