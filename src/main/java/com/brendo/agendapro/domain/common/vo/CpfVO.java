@@ -1,4 +1,4 @@
-package com.brendo.agendapro.domain.shared.vo;
+package com.brendo.agendapro.domain.common.vo;
 
 import java.util.Objects;
 
