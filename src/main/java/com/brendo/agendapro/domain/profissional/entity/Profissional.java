@@ -33,6 +33,18 @@ public class Profissional {
         this.updateAt = LocalDateTime.now();
     }
 
+    public TelefoneVO getTelefone() {
+        return telefone;
+    }
+
+    public Especialidade getEspecialidade() {
+        return especialidade;
+    }
+
+    public LocalDateTime getUpdateAt() {
+        return updateAt;
+    }
+
     public void alterarTelefone(TelefoneVO telefoneNovo) {
         if (telefoneNovo == null ){
             throw new IllegalArgumentException("Telefone não pode ser nulo");
