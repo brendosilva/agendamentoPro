@@ -52,11 +52,17 @@ public class Cliente {
         this.updateAt = LocalDateTime.now();
     }
 
+    public StatusCliente getStatus () {
+        return status;
+    }
+
     public void ativar () {
         if (this.status != StatusCliente.ATIVO){
             this.status = StatusCliente.ATIVO;
             this.updateAt = LocalDateTime.now();
+            return;
         }
+        throw new IllegalArgumentException("Cliente já ativo");
     }
     public void desativar () {
         if (this.status.equals(StatusCliente.ATIVO)){
@@ -72,6 +78,10 @@ public class Cliente {
     public void bloquear () {
         if(this.status.equals(StatusCliente.BLOQUEADO)){
             return;
+        }
+
+        if(this.status.equals(StatusCliente.INATIVO)) {
+            throw new RuntimeException("não é possivel bloquear usuario inativo");
         }
         this.status = StatusCliente.BLOQUEADO;
         this.updateAt =LocalDateTime.now();
