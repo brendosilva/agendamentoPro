@@ -56,6 +56,14 @@ public class Cliente {
         return status;
     }
 
+    public TelefoneVO getTelefone(){
+        return telefone;
+    }
+
+    public LocalDateTime getUpdateAt() {
+        return updateAt;
+    }
+
     public void ativar () {
         if (this.status != StatusCliente.ATIVO){
             this.status = StatusCliente.ATIVO;
