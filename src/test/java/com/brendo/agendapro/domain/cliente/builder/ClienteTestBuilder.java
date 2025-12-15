@@ -26,7 +26,6 @@ public class ClienteTestBuilder {
         this.status = status;
         return this;
     }
-    
 
     public Cliente build() {
         return new Cliente(id, nome,email,cpf, telefone, status);
