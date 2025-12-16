@@ -21,5 +21,13 @@ class DuracaoTest {
         assertThrows(RuntimeException.class, () -> Duracao.emMinutos(0));
     }
 
+    @Test
+    @DisplayName("Deve criar duração valida em minutos")
+    void deveCriarDuracaoValidaEmMinutos() {
+        Duracao duracao = Duracao.emMinutos(30);
+
+        assertEquals(Duration.ofMinutes(30), duracao.getValue());
+    }
+
 
 }
