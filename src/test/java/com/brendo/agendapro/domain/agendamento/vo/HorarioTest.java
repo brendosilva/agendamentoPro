@@ -39,11 +39,11 @@ class HorarioTest {
     @Test
     @DisplayName("Deve calcular horario de fim")
     void deveCalcularHorarioDeFim () {
-        LocalDateTime inicio = LocalDateTime.of(2025, 12,24, 19, 0, 0);
+        LocalDateTime inicio = LocalDateTime.of(2026, 12,24, 19, 0, 0);
         Duracao duracao = Duracao.emMinutos(60);
         Horario horario = Horario.de(inicio, duracao);
         assertEquals(
-                LocalDateTime.of(2025,12, 24, 20, 0, 0),
+                LocalDateTime.of(2026,12, 24, 20, 0, 0),
                 horario.fim()
                 );
     }
@@ -52,12 +52,12 @@ class HorarioTest {
     @DisplayName("Deve detectar conflito de horarios")
     void deveDetectarConflitoDeHorario( ) {
         Horario h1 = Horario.de(
-                LocalDateTime.of(2025, 12, 24, 19, 30, 0),
+                LocalDateTime.of(2026, 12, 24, 19, 30, 0),
                 Duracao.emMinutos(30)
         );
 
         Horario h2 = Horario.de(
-                LocalDateTime.of(2025, 12, 24, 19, 30, 0),
+                LocalDateTime.of(2026, 12, 24, 19, 30, 0),
                 Duracao.emMinutos(30)
         );
 
@@ -68,13 +68,15 @@ class HorarioTest {
     @Test
     @DisplayName("Não deve detectar conflito quando não sobrepoe")
     void naoDeveDetectarConflitoQuandoNaoSobrepoe() {
+
+
         Horario h1 = Horario.de(
-                LocalDateTime.of(2025, 12, 24, 19, 30, 0),
+                LocalDateTime.of(2026, 12, 24, 19, 30, 0),
                 Duracao.emMinutos(30)
         );
 
         Horario h2 = Horario.de(
-                LocalDateTime.of(2025, 12, 24, 18, 30, 0),
+                LocalDateTime.of(2026, 12, 24, 18, 30, 0),
                 Duracao.emMinutos(30)
         );
 

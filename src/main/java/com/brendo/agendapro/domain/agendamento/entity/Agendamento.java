@@ -3,12 +3,12 @@ package com.brendo.agendapro.domain.agendamento.entity;
 import com.brendo.agendapro.domain.agendamento.enums.StatusAgendamento;
 import com.brendo.agendapro.domain.agendamento.vo.AgendamentoId;
 import com.brendo.agendapro.domain.agendamento.vo.Horario;
-import com.brendo.agendapro.domain.cliente.entity.Cliente;
+
 import com.brendo.agendapro.domain.cliente.vo.ClienteId;
-import com.brendo.agendapro.domain.profissional.entity.Profissional;
+
 import com.brendo.agendapro.domain.profissional.vo.ProfissionaId;
+
 import com.brendo.agendapro.domain.servico.entity.Servico;
-import com.brendo.agendapro.domain.servico.vo.Duracao;
 import com.brendo.agendapro.domain.servico.vo.ServicoId;
 
 import java.time.LocalDateTime;
@@ -19,7 +19,7 @@ public class Agendamento {
     private final AgendamentoId id;
     private final ClienteId clienteId;
     private final ProfissionaId profissionalId;
-    private final ServicoId servicoId;
+    private final Servico servico;
     private final Horario horario;
 
 
@@ -28,32 +28,34 @@ public class Agendamento {
 
     private final LocalDateTime createdAt;
     private LocalDateTime updateAt;
-    private Agendamento( ClienteId clienteId, ProfissionaId profissionalId, ServicoId servicoId, Horario horario) {
+    private Agendamento( ClienteId clienteId, ProfissionaId profissionalId, Servico servico, Horario horario, StatusAgendamento status) {
 
-        if (clienteId == null || profissionalId == null || servicoId == null) throw new RuntimeException("Dados obrigatório");
+        if (clienteId == null || profissionalId == null || servico == null) throw new RuntimeException("Dados obrigatório");
 
         this.id = AgendamentoId.generate();
         this.clienteId = clienteId;
         this.profissionalId = profissionalId;
-        this.servicoId = servicoId;
+        this.servico = servico;
         this.horario = horario;
 
         this.createdAt = LocalDateTime.now();
         this.updateAt = LocalDateTime.now();
-        this.status = StatusAgendamento.AGENDADO;
+        this.status = status != null ? status : StatusAgendamento.AGENDADO;
     }
 
     public static Agendamento criarAgendamento(
             ClienteId clienteId,
             ProfissionaId profissionaId,
-            ServicoId servicoId,
-            Horario horario) {
+            Servico servico,
+            Horario horario,
+            StatusAgendamento status) {
 
         return new Agendamento(
                 clienteId,
                 profissionaId,
-                servicoId,
-                horario
+                servico,
+                horario,
+                status
         );
 
     }
@@ -77,6 +79,14 @@ public class Agendamento {
         this.updateAt = LocalDateTime.now();
     }
 
+    public StatusAgendamento status () {
+        return this.status;
+    }
+
+    public AgendamentoId id (){
+        return this.id;
+    }
+
 
 
     @Override
@@ -96,7 +106,7 @@ public class Agendamento {
                 "id=" + id +
                 ", clienteId=" + clienteId +
                 ", profissionalId=" + profissionalId +
-                ", servicoId=" + servicoId +
+                ", servico=" + servico +
                 ", status=" + status +
                 ", createdAt=" + createdAt +
                 '}';
