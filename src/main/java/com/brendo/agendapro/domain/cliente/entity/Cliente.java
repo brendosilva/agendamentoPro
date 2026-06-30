@@ -52,6 +52,16 @@ public class Cliente {
         this.updateAt = LocalDateTime.now();
     }
 
+    public ClienteId getId(){
+        return id;
+    }
+    public NomeVO getNome() {
+        return nome;
+    }
+    public EmailVO getEmail(){
+        return email;
+    }
+
     public StatusCliente getStatus () {
         return status;
     }
@@ -93,6 +103,20 @@ public class Cliente {
         }
         this.status = StatusCliente.BLOQUEADO;
         this.updateAt =LocalDateTime.now();
+    }
+
+    public static Cliente criar( NomeVO nome,
+                                 EmailVO email,
+                                 CpfVO cpf,
+                                 TelefoneVO telefone) {
+        return new Cliente(
+                ClienteId.generate(),
+                nome,
+                email,
+                cpf,
+                telefone,
+                StatusCliente.ATIVO
+        );
     }
 
     @Override

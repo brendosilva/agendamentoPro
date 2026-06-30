@@ -4,6 +4,10 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class ClienteId {
+    public UUID getValue() {
+        return value;
+    }
+
     private final UUID value;
 
     public ClienteId(UUID value) {
